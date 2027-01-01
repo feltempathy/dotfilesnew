@@ -1,0 +1,27 @@
+# ~/.config/satty/config.toml
+
+[general]
+fullscreen = false
+resize = { mode = "smart" }
+floating-hack = true
+early-exit = ["copy", "save"]
+initial-tool = "brush"
+copy-command = "wl-copy"
+save-after-copy = true
+output-filename = "~/Pictures/Screenshots/satty-%Y%m%d-%H%M%S.png"
+default-hide-toolbars = false
+no-window-decoration = true
+
+[font]
+family = "JetBrainsMono Nerd Font"
+
+[color-palette]
+palette = [
+  "#ea6962", # красный (основной для аннотаций)
+  "#e78a4e", # терракотовый
+  "#d8a657", # янтарный
+  "#a9b665", # оливковый
+  "#89b482", # аквамарин
+  "#d4be98", # кремовый
+  "#282828", # тёплый графит
+]

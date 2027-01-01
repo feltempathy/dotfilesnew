@@ -1,0 +1,87 @@
+/* ~/.config/waybar/style.css */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: #d4be98;
+}
+
+#workspaces,
+#window,
+#clock,
+#language,
+#pulseaudio,
+#network,
+#tray {
+    background-color: #282828;
+    border: 1px solid #3c3836;
+    border-radius: 8px;
+    padding: 0 12px;
+}
+
+#workspaces {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    color: #7c6f64;
+    padding: 0 6px;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #d8a657;
+}
+
+#workspaces button:hover {
+    color: #d4be98;
+}
+
+#window {
+    color: #a89984;
+    background-color: #1b1b1b;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border: none;
+}
+
+#clock {
+    color: #d4be98;
+}
+
+#language {
+    color: #d8a657;
+}
+
+#pulseaudio {
+    color: #89b482;
+}
+
+#pulseaudio.muted {
+    color: #ea6962;
+}
+
+#network {
+    color: #a9b665;
+}
+
+#network.disconnected {
+    color: #ea6962;
+}
+
+tooltip {
+    background-color: #282828;
+    color: #d4be98;
+    border: 1px solid #3c3836;
+    border-radius: 8px;
+}
