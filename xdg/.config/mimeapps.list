@@ -1,0 +1,14 @@
+[Default Applications]
+application/pdf=org.pwmt.zathura.desktop
+image/png=imv.desktop
+image/jpeg=imv.desktop
+image/webp=imv.desktop
+image/gif=imv.desktop
+image/bmp=imv.desktop
+image/svg+xml=imv.desktop
+application/x-zerosize=org.neovim.nvim.desktop
+
+[Added Associations]
+application/typescript=org.neovim.nvim.desktop;
+application/x-zerosize=libreoffice-startcenter.desktop;org.neovim.nvim.desktop;
+text/plain=org.neovim.nvim.desktop;

@@ -1,0 +1,98 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "small",
+        "source": "arch_small",
+        "padding": {
+            "top": 2,
+            "left": 1,
+            "right": 3
+        },
+        "color": {
+            "1": "#944927",
+            "2": "#b5a7a0"
+        }
+    },
+
+    "display": {
+        "separator": " │ ",
+        "key": {
+            "type": "string",
+            "width": 0
+        },
+        "color": {
+            "keys": "#6d6864",
+            "separator": "#d5cecb",
+            "output": "#2c363c",
+            "title": "#2c363c"
+        },
+        "percent": {
+            "type": ["num-color"],
+            "color": {
+                "green": "#4f6c31",
+                "yellow": "#944927",
+                "red": "#a8334c"
+            }
+        }
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "color": {
+                "user": "#944927",
+                "at": "#b5a7a0",
+                "host": "#2c363c"
+            }
+        },
+        {
+            "type": "separator",
+            "string": "─",
+            "outputColor": "#d5cecb"
+        },
+        {
+            "type": "os",
+            "key": "os    "
+        },
+        {
+            "type": "kernel",
+            "key": "kernel"
+        },
+        {
+            "type": "wm",
+            "key": "wm    "
+        },
+        {
+            "type": "terminal",
+            "key": "term  "
+        },
+        {
+            "type": "shell",
+            "key": "shell "
+        },
+        {
+            "type": "packages",
+            "key": "pkgs  "
+        },
+        {
+            "type": "uptime",
+            "key": "uptime"
+        },
+        {
+            "type": "memory",
+            "key": "memory"
+        },
+        {
+            "type": "disk",
+            "key": "disk  ",
+            "folders": "/"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle",
+            "brightness": "normal"
+        }
+    ]
+}

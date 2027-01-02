@@ -1,0 +1,27 @@
+font=JetBrainsMono Nerd Font 10
+anchor=top-right
+background-color=#f0edec
+text-color=#2c363c
+border-color=#d5cecb
+progress-color=over #d5cecb
+border-size=1
+border-radius=8
+padding=12,14
+outer-margin=8
+margin=0,0,8,0
+width=320
+height=110
+default-timeout=5000
+icons=1
+max-icon-size=36
+icon-path=/usr/share/icons/Papirus-Light
+
+[urgency=low]
+border-color=#d5cecb
+text-color=#6d6864
+default-timeout=3000
+
+[urgency=high]
+border-color=#a8334c
+text-color=#2c363c
+default-timeout=0

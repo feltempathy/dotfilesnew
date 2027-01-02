@@ -49,10 +49,10 @@
             "mode": "month",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#ddc7a1'><b>{}</b></span>",
-                "days": "<span color='#d4be98'>{}</span>",
-                "weekdays": "<span color='#928374'><b>{}</b></span>",
-                "today": "<span color='#d8a657'><b><u>{}</u></b></span>"
+                "months": "<span color='#2c363c'><b>{}</b></span>",
+                "days": "<span color='#4f5e68'>{}</span>",
+                "weekdays": "<span color='#867c76'><b>{}</b></span>",
+                "today": "<span color='#944927'><b><u>{}</u></b></span>"
             }
         }
     },

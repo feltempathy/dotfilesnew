@@ -1,0 +1,5 @@
+[options]
+background = f0edec
+overlay_font = JetBrainsMono Nerd Font:10
+overlay_background_color = e5e0de
+overlay_text_color = 2c363c

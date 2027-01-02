@@ -3,14 +3,23 @@
 *.swo
 *~
 *.bak
-nvim/.config/nvim/plugin/
-nvim/.config/nvim/lazy-lock.json
-yazi/.config/yazi/plugins/
-yazi/.config/yazi/flavors/
-gtk/.config/gtk-3.0/bookmarks
-gtk/.config/gtk-3.0/settings.ini
-gtk/.config/gtk-4.0/bookmarks
-gtk/.config/gtk-4.0/settings.ini
 *.secret
 *.local
 .env
+*.key
+*.pem
+
+# Neovim: отслеживаем lazy-lock.json, игнорируем плагины и кэши
+nvim/.config/nvim/plugin/
+nvim/.config/nvim/.cache/
+nvim/.local/
+!nvim/.config/nvim/lazy-lock.json
+
+# Yazi кэши, плагины и flavor-ы
+yazi/.config/yazi/plugins/
+yazi/.config/yazi/flavors/
+
+# GTK: bookmarks игнорируем, settings.ini и gtk.css отслеживаем
+gtk/.config/gtk-3.0/bookmarks
+gtk/.config/gtk-3.0/servers
+gtk/.config/gtk-4.0/bookmarks

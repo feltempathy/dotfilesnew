@@ -1,2 +1,150 @@
 [flavor]
-dark  = "gruvbox-material"
+dark = ""
+light = ""
+
+[app]
+overall = { bg = "#f0edec" }
+
+[mgr]
+cwd = { fg = "#2c363c", bold = true }
+
+find_keyword  = { fg = "#944927", bg = "#e5e0de", bold = true, underline = true }
+find_position = { fg = "#6d6864", bg = "reset", italic = true }
+
+symlink_target = { fg = "#6d6864", italic = true }
+
+marker_copied   = { fg = "#4f6c31", bg = "#4f6c31" }
+marker_cut      = { fg = "#a8334c", bg = "#a8334c" }
+marker_marked   = { fg = "#4f5e68", bg = "#4f5e68" }
+marker_selected = { fg = "#2c363c", bg = "#2c363c" }
+marker_symbol   = "│"
+
+count_copied   = { fg = "#f0edec", bg = "#4f6c31" }
+count_cut      = { fg = "#f0edec", bg = "#a8334c" }
+count_selected = { fg = "#f0edec", bg = "#2c363c" }
+
+border_symbol = "│"
+border_style  = { fg = "#d5cecb" }
+
+[indicator]
+parent  = { bg = "#e5e0de", fg = "#4f5e68" }
+current = { bg = "#e5e0de", fg = "#2c363c", bold = true }
+preview = { underline = true }
+padding = { open = " ", close = " " }
+
+[tabs]
+active    = { fg = "#f0edec", bg = "#2c363c", bold = true }
+inactive  = { fg = "#4f5e68", bg = "#e5e0de" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#f0edec", bg = "#2c363c", bold = true }
+normal_alt  = { fg = "#2c363c", bg = "#e5e0de" }
+
+select_main = { fg = "#f0edec", bg = "#4f5e68", bold = true }
+select_alt  = { fg = "#2c363c", bg = "#e5e0de" }
+
+unset_main  = { fg = "#f0edec", bg = "#a8334c", bold = true }
+unset_alt   = { fg = "#a8334c", bg = "#e5e0de" }
+
+[status]
+overall   = { fg = "#2c363c", bg = "#e5e0de" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+perm_sep   = { fg = "#b5a7a0" }
+perm_type  = { fg = "#4f5e68" }
+perm_read  = { fg = "#6d6864" }
+perm_write = { fg = "#a8334c" }
+perm_exec  = { fg = "#4f6c31" }
+
+progress_label  = { fg = "#2c363c", bold = true }
+progress_normal = { fg = "#4f6c31", bg = "#e5e0de" }
+progress_error  = { fg = "#a8334c", bg = "#e5e0de" }
+
+[which]
+cols            = 3
+mask            = { bg = "#e5e0de" }
+cand            = { fg = "#2c363c", bold = true }
+rest            = { fg = "#867c76" }
+desc            = { fg = "#4f5e68" }
+separator       = " ▸ "
+separator_style = { fg = "#b5a7a0" }
+
+[confirm]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+title      = { fg = "#2c363c", bold = true }
+body       = { fg = "#2c363c" }
+list       = { fg = "#4f5e68" }
+btn_yes    = { fg = "#f0edec", bg = "#4f6c31", bold = true }
+btn_no     = { fg = "#2c363c", bg = "#e5e0de" }
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+[spot]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+title      = { fg = "#2c363c", bold = true }
+tbl_col    = { fg = "#4f5e68" }
+tbl_cell   = { fg = "#2c363c", bg = "#e5e0de" }
+
+[notify]
+title_info  = { fg = "#4f6c31" }
+title_warn  = { fg = "#944927" }
+title_error = { fg = "#a8334c" }
+
+[pick]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+active     = { fg = "#2c363c", bg = "#e5e0de", bold = true }
+inactive   = { fg = "#4f5e68" }
+
+[input]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+title      = { fg = "#2c363c", bold = true }
+value      = { fg = "#2c363c" }
+selected   = { bg = "#d5cecb" }
+
+[cmp]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+active     = { fg = "#2c363c", bg = "#e5e0de", bold = true }
+inactive   = { fg = "#4f5e68" }
+
+[tasks]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+title      = { fg = "#2c363c", bold = true }
+hovered    = { fg = "#2c363c", bg = "#e5e0de", bold = true }
+
+[help]
+border     = { fg = "#d5cecb" }
+border_set = { as = "rounded" }
+chord      = { fg = "#2c363c", bold = true }
+action     = { fg = "#4f5e68" }
+hovered    = { bg = "#e5e0de", bold = true }
+
+[filetype]
+rules = [
+    { url = "*", is = "orphan", bg = "#a8334c", fg = "#f0edec" },
+    { url = "*", is = "exec", fg = "#4f6c31" },
+    { url = "*/", fg = "#2c363c", bold = true },
+    { url = "*", fg = "#4f5e68" },
+]
+
+# Убираем яркие голубые/неоновые дефолтные иконки — оставляем спокойный каменно-сланцевый тон
+[icon]
+dirs = []
+files = []
+exts = []
+conds = [
+    { if = "orphan", text = "", fg = "#a8334c" },
+    { if = "link", text = "", fg = "#6d6864" },
+    { if = "dir & hidden", text = "", fg = "#867c76" },
+    { if = "dir", text = "", fg = "#6d6864" },
+    { if = "exec", text = "", fg = "#4f6c31" },
+    { if = "hidden", text = "", fg = "#867c76" },
+    { if = "!dir", text = "", fg = "#6d6864" },
+]

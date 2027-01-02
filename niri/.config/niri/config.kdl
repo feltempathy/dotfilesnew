@@ -16,8 +16,15 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
+cursor {
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 24
+}
+
 environment {
     SAL_USE_VCLPLUGIN "gtk3"
+    XCURSOR_THEME "capitaine-cursors"
+    XCURSOR_SIZE "24"
 }
 
 // Узнайте имя выхода командой `niri msg outputs` и при желании раскомментируйте:
@@ -30,7 +37,7 @@ environment {
 layout {
     gaps 8
     center-focused-column "never"
-    background-color "#1b1b1b" // gruvbox bg_dim
+    background-color "#e5e0de" // совпадает со swaybg, без скачка в Overview
 
     preset-column-widths {
         proportion 0.33333
@@ -46,18 +53,37 @@ layout {
     }
 
     border {
+        on
         width 2
-        active-color "#d8a657"   // gruvbox yellow
-        inactive-color "#45403d" // gruvbox bg3
-        urgent-color "#ea6962"   // gruvbox red
+        active-color "#944927"   // zenbones ochre
+        inactive-color "#d5cecb" // muted stone
+        urgent-color "#a8334c"   // muted crimson
     }
 
     shadow {
         on
-        softness 20
-        spread 3
-        offset x=0 y=4
-        color "#141414aa"
+        softness 18
+        spread 2
+        offset x=0 y=3
+        color "#2c363c1c"
+    }
+
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        gap 4
+        width 3
+        length total-proportion=1.0
+        position "left"
+        gaps-between-tabs 4
+        corner-radius 4
+        active-color "#944927"
+        inactive-color "#d5cecb"
+        urgent-color "#a8334c"
+    }
+
+    insert-hint {
+        color "#94492744"
     }
 }
 
@@ -72,7 +98,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"
 // --- Автозапуск ---
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
-spawn-at-startup "swaybg" "-c" "#282828"
+spawn-at-startup "swaybg" "-c" "#e5e0de"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
 animations {
@@ -86,7 +112,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^com\.gabm\.satty$"#
+    match app-id=r#"^(com\.gabm\.satty|org\.satty\.satty)$"#
     open-floating true
 }
 
@@ -108,9 +134,9 @@ binds {
     Mod+O repeat=false { toggle-overview; }
 
     // Скриншоты
-    Print { spawn "sh" "-c" "grim -g \"$(slurp -b '#1b1b1b99' -c '#d8a657ff' -s '#32302f33' -w 2)\" -t ppm - | satty -f -"; }
-    Mod+Shift+S { spawn "sh" "-c" "grim -g \"$(slurp -b '#1b1b1b99' -c '#d8a657ff' -s '#32302f33' -w 2)\" -t ppm - | satty -f -"; }
-    Shift+Print { spawn "sh" "-c" "grim -g \"$(slurp -b '#1b1b1b99' -c '#d8a657ff' -s '#32302f33' -w 2)\" - | wl-copy"; }
+    Print { spawn "sh" "-c" "grim -g \"$(slurp -b '#2c363c55' -c '#944927ff' -s '#f0edec11' -w 2)\" -t ppm - | satty -f -"; }
+    Mod+Shift+S { spawn "sh" "-c" "grim -g \"$(slurp -b '#2c363c55' -c '#944927ff' -s '#f0edec11' -w 2)\" -t ppm - | satty -f -"; }
+    Shift+Print { spawn "sh" "-c" "grim -g \"$(slurp -b '#2c363c55' -c '#944927ff' -s '#f0edec11' -w 2)\" - | wl-copy"; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 

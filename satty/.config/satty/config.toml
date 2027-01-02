@@ -17,11 +17,11 @@ family = "JetBrainsMono Nerd Font"
 
 [color-palette]
 palette = [
-  "#ea6962", # красный (основной для аннотаций)
-  "#e78a4e", # терракотовый
-  "#d8a657", # янтарный
-  "#a9b665", # оливковый
-  "#89b482", # аквамарин
-  "#d4be98", # кремовый
-  "#282828", # тёплый графит
+    "#a8334c", # red
+    "#944927", # ochre/brown
+    "#4f6c31", # green
+    "#286486", # slate blue
+    "#88507d", # plum
+    "#2c363c", # dark slate
+    "#f0edec", # paper bg
 ]

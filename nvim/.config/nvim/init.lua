@@ -1,41 +1,61 @@
--- Базовые настройки
+-- ~/.config/nvim/init.lua
+
+-- Базовые опции
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+vim.opt.termguicolors = true
+vim.opt.background = "light"
+vim.opt.clipboard = "unnamedplus"
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.termguicolors = true
-vim.opt.clipboard = "unnamedplus"
 vim.opt.signcolumn = "yes"
 vim.opt.cursorline = true
+vim.opt.wrap = false
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 4
+vim.opt.tabstop = 4
 
--- Установка lazy.nvim
+-- Чистый минималистичный вид без тильд и лишних плагинов
+vim.opt.fillchars = { eob = " " }
+vim.opt.laststatus = 2
+vim.opt.statusline = " %f %m%=%y  %l:%c "
+
+-- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.uv.fs_stat(lazypath) then
-  vim.fn.system({
-    "git", "clone", "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable", lazypath,
-  })
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+    local out = vim.fn.system({
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "--branch=stable",
+        "https://github.com/folke/lazy.nvim.git",
+        lazypath,
+    })
+    if vim.v.shell_error ~= 0 then
+        vim.api.nvim_echo({ { "Failed to clone lazy.nvim:\n" .. out, "ErrorMsg" } }, true, {})
+        vim.fn.getchar()
+        os.exit(1)
+    end
 end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  {
-    "sainnhe/gruvbox-material",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.o.background = "dark"
-      vim.g.gruvbox_material_background = "medium"
-      vim.g.gruvbox_material_foreground = "material"
-      vim.g.gruvbox_material_transparent_background = 1 -- 2 сделает прозрачными и pop-up/statusline
-      vim.g.gruvbox_material_enable_italic = 1
-      vim.g.gruvbox_material_better_performance = 1
-
-      -- Убираем холодный синий: подменяем blue на приглушённый аквамарин #89b482
-      vim.g.gruvbox_material_colors_override = {
-        blue = { "#89b482", "108" },
-      }
-
-      vim.cmd.colorscheme("gruvbox-material")
-    end,
-  },
+    spec = {
+        {
+            "zenbones-theme/zenbones.nvim",
+            dependencies = { "rktjmp/lush.nvim" },
+            lazy = false,
+            priority = 1000,
+            config = function()
+                -- Без lightness = "dim" и без transparent:
+                -- стандартный фон #f0edec совпадает с Ghostty 1-в-1.
+                vim.o.background = "light"
+                vim.cmd.colorscheme("zenbones")
+            end,
+        },
+    },
+    checker = { enabled = false },
 })

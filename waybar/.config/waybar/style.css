@@ -3,7 +3,7 @@
 * {
     font-family: "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -11,18 +11,17 @@
 
 window#waybar {
     background-color: transparent;
-    color: #d4be98;
+    color: #2c363c;
 }
 
 #workspaces,
-#window,
 #clock,
 #language,
 #pulseaudio,
 #network,
 #tray {
-    background-color: #282828;
-    border: 1px solid #3c3836;
+    background-color: #f0edec;
+    border: 1px solid #d5cecb;
     border-radius: 8px;
     padding: 0 12px;
 }
@@ -32,56 +31,57 @@ window#waybar {
 }
 
 #workspaces button {
-    color: #7c6f64;
+    color: #b5a7a0;
     padding: 0 6px;
     background: transparent;
+    transition: color 120ms ease;
 }
 
 #workspaces button.active {
-    color: #d8a657;
+    color: #944927;
 }
 
 #workspaces button:hover {
-    color: #d4be98;
+    color: #2c363c;
 }
 
 #window {
-    color: #a89984;
-    background-color: #1b1b1b;
-}
-
-window#waybar.empty #window {
+    color: #6d6864;
     background: transparent;
     border: none;
+    padding: 0 8px;
 }
 
 #clock {
-    color: #d4be98;
+    color: #2c363c;
+    font-weight: 600;
 }
 
 #language {
-    color: #d8a657;
+    color: #4f5e68;
 }
 
 #pulseaudio {
-    color: #89b482;
+    color: #4f5e68;
 }
 
 #pulseaudio.muted {
-    color: #ea6962;
+    color: #a8334c;
+    border-color: #a8334c66;
 }
 
 #network {
-    color: #a9b665;
+    color: #4f5e68;
 }
 
 #network.disconnected {
-    color: #ea6962;
+    color: #a8334c;
+    border-color: #a8334c66;
 }
 
 tooltip {
-    background-color: #282828;
-    color: #d4be98;
-    border: 1px solid #3c3836;
+    background-color: #f0edec;
+    color: #2c363c;
+    border: 1px solid #d5cecb;
     border-radius: 8px;
 }
