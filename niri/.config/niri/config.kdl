@@ -25,14 +25,40 @@ environment {
     SAL_USE_VCLPLUGIN "gtk3"
     XCURSOR_THEME "capitaine-cursors"
     XCURSOR_SIZE "24"
+    MESA_SHADER_CACHE_MAX_SIZE "12G"
 }
 
-// Узнайте имя выхода командой `niri msg outputs` и при желании раскомментируйте:
-// output "DP-1" {
-//     mode "1920x1080@60.000"
-//     scale 1.0
-//     transform "normal"
-// }
+output "DP-1" { // замените на ваш порт из niri msg outputs
+    mode "1920x1080@60.000" // точное значение из niri msg outputs
+    scale 1 // ВАЖНО: держать именно 1 для стабильности xwayland-satellite и Steam!
+    // Если niri msg outputs показал Variable refresh rate: supported — раскомментируйте:
+    // variable-refresh-rate on-demand=true
+    // Если после обновления Niri 26.12 (переход на 10-bit по умолчанию) появятся артефакты/бандинг:
+    // max-bpc 8
+}
+
+// Правила для игр и Steam
+window-rule {
+    // Steam-игры через Proton / нативные
+    match app-id=r#"^steam_app_"#
+    open-fullscreen true
+    variable-refresh-rate true // сработает, только если VRR включён в output
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}
+
+// Вспомогательные окна Steam (список друзей, настройки и т. д.) — плавающими
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^(Friends List|Список друзей|Settings|Настройки)$"#
+    open-floating true
+}
 
 layout {
     gaps 8
